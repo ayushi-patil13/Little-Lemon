@@ -51,7 +51,7 @@ class MenuAPITest(APITestCase):
         Menu.objects.create(title='Pasta', price=15.99, inventory=25)
         response = self.client.get('/api/menu/')
         self.assertEqual(response.status_code, status.HTTP_200_OK)
-        self.assertEqual(len(response.data), 1)
+        self.assertEqual(len(response.data['results']), 1)
 
     def test_update_menu_item(self):
         menu = Menu.objects.create(title='Burger', price=10.99, inventory=20)
@@ -92,7 +92,7 @@ class BookingAPITest(APITestCase):
         )
         response = self.client.get('/api/bookings/')
         self.assertEqual(response.status_code, status.HTTP_200_OK)
-        self.assertEqual(len(response.data), 1)
+        self.assertEqual(len(response.data['results']), 1)
 
 class AuthenticationTest(APITestCase):
     def test_user_registration(self):
