@@ -7,7 +7,7 @@ This Django REST Framework API provides endpoints for managing menu items and ta
 ## Features
 
 - ✅ Django REST Framework API
-- ✅ User registration and authentication with tokens
+- ✅ User registration and authentication with tokens (Djoser)
 - ✅ Menu items CRUD operations
 - ✅ Table booking CRUD operations
 - ✅ MySQL database support (with SQLite fallback)
@@ -32,14 +32,14 @@ The project is configured to use SQLite by default for easy testing.
 #### Option B: MySQL (For production)
 
 1. Install MySQL server
-2. Create a database named 'littlelemon'
+2. Create a database named 'LittleLemon'
 3. Update the database configuration in `littlelemon/settings.py`:
 
 ```python
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.mysql',
-        'NAME': 'littlelemon',
+        'NAME': 'LittleLemon',
         'USER': 'your_username',
         'PASSWORD': 'your_password',
         'HOST': 'localhost',
@@ -70,8 +70,11 @@ python manage.py runserver
 
 ### Authentication
 
-- `POST /api/registration/` - User registration
-- `POST /api/login/` - User login
+- `POST /api/registration/` - User registration (custom endpoint)
+- `POST /api/login/` - User login (custom endpoint)
+- `POST /api/auth/users/` - Djoser user registration
+- `POST /api/auth/token/login/` - Djoser token login
+- `POST /api/auth/token/logout/` - Djoser token logout
 
 ### Menu Items
 
